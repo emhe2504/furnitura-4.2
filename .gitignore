@@ -1,0 +1,9 @@
+# Lokala inställningar och känslig information
+.env
+
+# Operativsystem
+.DS_Store
+Thumbs.db
+
+# Editorinställningar
+.vscode/
