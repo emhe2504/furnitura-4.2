@@ -39,10 +39,15 @@
             ?>
         </article>
 
-        <picture>
-            <source srcset="<?php echo esc_url(get_template_directory_uri() . '/images/dining.webp'); ?>" type="image/webp">
-            <img src="<?php echo esc_url(get_template_directory_uri() . '/images/dining.jpg'); ?>" alt="Ekfärgad matgrupp med vas på bordet">
-        </picture>
+        <?php
+        if (has_post_thumbnail()) {
+            echo get_the_post_thumbnail(
+                get_queried_object_id(),
+                'full',
+                ['alt' => 'Ekfärgad matgrupp med vas på bordet']
+            );
+        }
+        ?>
 
     </div>
 
