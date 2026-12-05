@@ -1,0 +1,208 @@
+#news-starttext {
+    top: 0;
+    margin: 0;
+    padding: 2em 0 2em 0;
+    background-color: #c2a490;
+}
+
+h1 {
+    text-align: center;
+    color: rgb(59, 43, 33);
+}
+
+#start-p {
+    text-align: center;
+}
+
+#news-trends {
+    width: 55%;
+    padding: 2%;
+    margin-left: 5%;
+    margin-bottom: 5%;
+    border: 1px solid #F3E4C9;
+    border-radius: 10px;
+    background-color: #F3E4C9;
+    line-height: 1.5;
+}
+
+#news-trends h2,
+#mostBought-section h2 {
+    color: rgb(59, 43, 33);
+}
+
+#mostBought-section h2 {
+    text-align: center;
+}
+
+#news-trends img {
+    width: 450px;
+    border-radius: 20px;
+    margin: 2% 0;
+}
+
+#news-trends p {
+    width: 65ch;
+}
+
+#news-trends ul {
+    margin-top: 3%;
+}
+
+#mostBought-section {
+    margin: 10em 0;
+}
+
+#mostBought-gridOne,
+#mostBought-gridTwo {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+#mostBought-gridOne {
+    margin: 50px 0;
+}
+
+#mostBought-gridOne article,
+#mostBought-gridTwo article {
+    border: 1px solid rgb(212, 202, 202);
+    border-radius: 15px;
+    text-align: center;
+    color: #594538;
+}
+
+#mostBought-gridOne picture,
+#mostBought-gridTwo picture {
+    height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#mostBought-gridOne img,
+#mostBought-gridTwo img {
+    width: 300px;
+    height: auto;
+}
+
+#boughtFive img {
+    width: 200px;
+    height: auto;
+}
+
+@media screen and (max-width: 1250px) {
+
+    h1 {
+        font-size: 32px;
+    }
+
+    #mostBought-gridOne,
+    #mostBought-gridTwo {
+        grid-template-columns: repeat(1, 1fr);
+    }
+
+    #mostBought-gridOne article,
+    #mostBought-gridTwo article {
+        width: 75%;
+        justify-self: center;
+    }
+
+    #mostBought-gridOne article h2,
+    #mostBought-gridTwo article h2 {
+        margin-top: 0;
+    }
+
+    #mostBought-gridOne img,
+    #mostBought-gridTwo img {
+        max-width: 100%;
+        width: 200px;
+    }
+
+    #boughtFive img {
+        max-width: 100%;
+        width: 120px;
+    }
+
+    #news-trends {
+        width: 65%;
+    }
+}
+
+@media screen and (max-width: 1050px) {
+
+
+    #news-trends {
+        width: 75%;
+        padding: 3%;
+        margin-bottom: 3em;
+    }
+
+    #news-trends p,
+    #news-trends ul {
+        font-size: 14px;
+    }
+
+    #news-trends p {
+        width: 70%;
+    }
+}
+
+@media screen and (max-width: 800px) {
+
+    h1 {
+        font-size: 30px;
+    }
+
+    #mostBought-section {
+        margin: 8em 0 5em 0;
+    }
+
+    #news-trends img {
+        width: 65%;
+    }
+}
+
+@media screen and (max-width: 600px) {
+
+    h1 {
+        font-size: 28px;
+    }
+
+    main h2 {
+        font-size: 22px;
+    }
+
+    main h3 {
+        font-size: 18px;
+    }
+
+    #mostBought-gridOne article,
+    #mostBought-gridTwo article {
+        width: 85%;
+    }
+
+    #news-trends {
+        width: 85%;
+    }
+}
+
+@media screen and (max-width: 450px) {
+
+    h1 {
+        font-size: 24px;
+    }
+
+    main h2 {
+        font-size: 18px;
+    }
+
+    main h3 {
+        font-size: 16px;
+    }
+
+    #news-trends p,
+    #news-trends ul {
+        font-size: 12px;
+    }
+}
