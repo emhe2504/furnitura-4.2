@@ -28,20 +28,7 @@
         </a>
 
         <nav class="main-nav" aria-label="Huvudmeny">
-            <ul>
-                <li>
-                    <a class="roboto" href="<?php echo esc_url(home_url('/')); ?>">Startsida</a>
-                </li>
-                <li>
-                    <a class="roboto" href="<?php echo esc_url(home_url('/produkter/')); ?>">Produkter</a>
-                </li>
-                <li>
-                    <a class="roboto" href="<?php echo esc_url(home_url('/nyheter/')); ?>">Nyheter</a>
-                </li>
-                <li>
-                    <a class="roboto" href="<?php echo esc_url(home_url('/om-oss/')); ?>">Om oss</a>
-                </li>
-            </ul>
+            <?php wp_nav_menu(["theme_location" => "main-menu"]); ?>
         </nav>
 
     </header>
