@@ -36,7 +36,7 @@
 }
 
 .main-nav .current_page_item>a {
-    color: #7F8565;
+    font-weight: 800;
 }
 
 @media screen and (max-width: 1050px) {

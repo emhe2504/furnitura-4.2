@@ -1,7 +1,6 @@
 <?php
 
 //Aktivera menyer
-
 add_action("init", "register_my_menus");
 
 function register_my_menus()
@@ -12,3 +11,9 @@ function register_my_menus()
         )
     );
 }
+
+// Aktivera dynamisk hero-bild
+add_theme_support("custom-header", [
+    "flex-width" => true,
+    "flex-height" => true
+]);
