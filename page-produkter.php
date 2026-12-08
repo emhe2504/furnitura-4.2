@@ -4,260 +4,78 @@
 
     <h1 class="roboto">Vårt sortiment</h1>
 
-    <!-- Soffor och fåtöljer -->
-    <section>
-        <h2 class="roboto">Soffor och fåtöljer</h2>
+    <?php
 
-        <?php
-        $args = [
-            "post_type" => "product",
-            "posts_per_page" => -1,
-            "orderby" => "date",
-            "order" => "ASC",
-            "tax_query" => [
-                [
-                    "taxonomy" => "product_category",
-                    "field" => "slug",
-                    "terms" => "soffor-och-fatoljer"
-                ]
-            ]
-        ];
+    // Hämta alla produktkategorier
+    $categories = get_terms([
+        "taxonomy" => "product_category",
+        "hide_empty" => true,
+        "orderby" => "name",
+        "order" => "DESC"
+    ]);
 
-        $products = new WP_Query($args);
+    if (!is_wp_error($categories)) {
+        foreach ($categories as $category) {
+            $category_slug = $category->slug;
+    ?>
 
-        if ($products->have_posts()) {
-        ?>
-            <div class="product-grid">
+            <section>
+                <h2 class="roboto"><?php echo esc_html($category->name); ?></h2>
+
                 <?php
-                while ($products->have_posts()) {
-                    $products->the_post();
+                // Hämta produkter som tillhör kategorin
+                $args = [
+                    "post_type" => "product",
+                    "posts_per_page" => -1,
+                    "orderby" => "date",
+                    "order" => "ASC",
+                    "tax_query" => [
+                        [
+                            "taxonomy" => "product_category",
+                            "field" => "slug",
+                            "terms" => $category_slug
+                        ]
+                    ]
+                ];
+
+                $products = new WP_Query($args);
+
+                if ($products->have_posts()) {
                 ?>
+                    <div class="product-grid">
 
-                    <article class="product-card roboto">
-                        <h3><?php the_title(); ?></h3>
+                        <?php
+                        while ($products->have_posts()) {
+                            $products->the_post();
+                        ?>
 
-                        <div class="product-image">
-                            <?php the_post_thumbnail("medium"); ?>
-                        </div>
+                            <article class="product-card roboto">
+                                <h3><?php the_title(); ?></h3>
 
-                        <div class="product-description">
-                            <?php the_content(); ?>
-                        </div>
-                    </article>
+                                <div class="product-image <?php echo ($category_slug === "lampor") ? "lamp-image" : ""; ?>">
+                                    <?php the_post_thumbnail("medium"); ?>
+                                </div>
 
+                                <div class="product-description">
+                                    <?php the_content(); ?>
+                                </div>
+                            </article>
+
+                        <?php
+                        }
+                        ?>
+
+                    </div>
                 <?php
+                    wp_reset_postdata();
                 }
                 ?>
-            </div>
-        <?php
-            wp_reset_postdata();
+            </section>
+
+    <?php
         }
-        ?>
-    </section>
-
-    <!-- Matgrupper -->
-    <section>
-        <h2 class="roboto">Matgrupper</h2>
-
-        <?php
-        $args = [
-            "post_type" => "product",
-            "posts_per_page" => -1,
-            "orderby" => "date",
-            "order" => "ASC",
-            "tax_query" => [
-                [
-                    "taxonomy" => "product_category",
-                    "field" => "slug",
-                    "terms" => "matgrupper"
-                ]
-            ]
-        ];
-
-        $products = new WP_Query($args);
-
-        if ($products->have_posts()) {
-        ?>
-            <div class="product-grid">
-                <?php
-                while ($products->have_posts()) {
-                    $products->the_post();
-                ?>
-
-                    <article class="product-card roboto">
-                        <h3><?php the_title(); ?></h3>
-
-                        <div class="product-image">
-                            <?php the_post_thumbnail("medium"); ?>
-                        </div>
-
-                        <div class="product-description">
-                            <?php the_content(); ?>
-                        </div>
-                    </article>
-
-                <?php
-                }
-                ?>
-            </div>
-        <?php
-            wp_reset_postdata();
-        }
-        ?>
-    </section>
-
-    <!-- Soffbord -->
-    <section>
-        <h2 class="roboto">Soffbord</h2>
-
-        <?php
-        $args = [
-            "post_type" => "product",
-            "posts_per_page" => -1,
-            "orderby" => "date",
-            "order" => "ASC",
-            "tax_query" => [
-                [
-                    "taxonomy" => "product_category",
-                    "field" => "slug",
-                    "terms" => "soffbord"
-                ]
-            ]
-        ];
-
-        $products = new WP_Query($args);
-
-        if ($products->have_posts()) {
-        ?>
-            <div class="product-grid">
-                <?php
-                while ($products->have_posts()) {
-                    $products->the_post();
-                ?>
-
-                    <article class="product-card roboto">
-                        <h3><?php the_title(); ?></h3>
-
-                        <div class="product-image">
-                            <?php the_post_thumbnail("medium"); ?>
-                        </div>
-
-                        <div class="product-description">
-                            <?php the_content(); ?>
-                        </div>
-                    </article>
-
-                <?php
-                }
-                ?>
-            </div>
-        <?php
-            wp_reset_postdata();
-        }
-        ?>
-    </section>
-
-    <!-- Mattor -->
-    <section>
-        <h2 class="roboto">Mattor</h2>
-
-        <?php
-        $args = [
-            "post_type" => "product",
-            "posts_per_page" => -1,
-            "orderby" => "date",
-            "order" => "ASC",
-            "tax_query" => [
-                [
-                    "taxonomy" => "product_category",
-                    "field" => "slug",
-                    "terms" => "mattor"
-                ]
-            ]
-        ];
-
-        $products = new WP_Query($args);
-
-        if ($products->have_posts()) {
-        ?>
-            <div class="product-grid">
-                <?php
-                while ($products->have_posts()) {
-                    $products->the_post();
-                ?>
-
-                    <article class="product-card roboto">
-                        <h3><?php the_title(); ?></h3>
-
-                        <div class="product-image">
-                            <?php the_post_thumbnail("medium"); ?>
-                        </div>
-
-                        <div class="product-description">
-                            <?php the_content(); ?>
-                        </div>
-                    </article>
-
-                <?php
-                }
-                ?>
-            </div>
-        <?php
-            wp_reset_postdata();
-        }
-        ?>
-    </section>
-
-    <!-- Lampor -->
-    <section>
-        <h2 class="roboto">Lampor</h2>
-
-        <?php
-        $args = [
-            "post_type" => "product",
-            "posts_per_page" => -1,
-            "orderby" => "date",
-            "order" => "ASC",
-            "tax_query" => [
-                [
-                    "taxonomy" => "product_category",
-                    "field" => "slug",
-                    "terms" => "lampor"
-                ]
-            ]
-        ];
-
-        $products = new WP_Query($args);
-
-        if ($products->have_posts()) {
-        ?>
-            <div class="product-grid">
-                <?php
-                while ($products->have_posts()) {
-                    $products->the_post();
-                ?>
-
-                    <article class="product-card roboto">
-                        <h3><?php the_title(); ?></h3>
-
-                        <div class="product-image lamp-image">
-                            <?php the_post_thumbnail("medium"); ?>
-                        </div>
-
-                        <div class="product-description">
-                            <?php the_content(); ?>
-                        </div>
-                    </article>
-
-                <?php
-                }
-                ?>
-            </div>
-        <?php
-            wp_reset_postdata();
-        }
-        ?>
-    </section>
+    }
+    ?>
 
 </main>
 

@@ -12,11 +12,13 @@ function register_my_menus()
     );
 }
 
+
 // Aktivera dynamisk hero-bild
 add_theme_support("custom-header", [
     "flex-width" => true,
     "flex-height" => true
 ]);
+
 
 // Aktivera stöd för utvald bild
 add_theme_support("post-thumbnails");
