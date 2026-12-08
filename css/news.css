@@ -3,6 +3,7 @@
     margin: 0;
     padding: 2em 0 2em 0;
     background-color: #c2a490;
+    text-align: center;
 }
 
 h1 {
@@ -10,7 +11,35 @@ h1 {
     color: rgb(59, 43, 33);
 }
 
-#start-p {
+#mostBought-section {
+    margin: 10em 0;
+}
+
+.mostSold-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.mostSold-grid article {
+    border: 1px solid rgb(212, 202, 202);
+    border-radius: 15px;
+    text-align: center;
+    color: #594538;
+}
+
+.mostSold-grid img {
+    display: flex;
+    width: 300px;
+    height: auto;
+    max-height: 300px;
+    justify-content: center;
+    align-items: center;
+}
+
+.currentNews-head {
+    color: rgb(59, 43, 33);
     text-align: center;
 }
 
@@ -25,17 +54,9 @@ h1 {
     line-height: 1.5;
 }
 
-#news-trends h2,
-#mostBought-section h2 {
-    color: rgb(59, 43, 33);
-}
-
-#mostBought-section h2 {
-    text-align: center;
-}
-
 #news-trends img {
     width: 450px;
+    height: auto;
     border-radius: 20px;
     margin: 2% 0;
 }
@@ -44,84 +65,29 @@ h1 {
     width: 65ch;
 }
 
-#news-trends ul {
-    margin-top: 3%;
-}
-
-#mostBought-section {
-    margin: 10em 0;
-}
-
-#mostBought-gridOne,
-#mostBought-gridTwo {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 30px;
-    margin-bottom: 50px;
-}
-
-#mostBought-gridOne {
-    margin: 50px 0;
-}
-
-#mostBought-gridOne article,
-#mostBought-gridTwo article {
-    border: 1px solid rgb(212, 202, 202);
-    border-radius: 15px;
-    text-align: center;
-    color: #594538;
-}
-
-#mostBought-gridOne picture,
-#mostBought-gridTwo picture {
-    height: 400px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-#mostBought-gridOne img,
-#mostBought-gridTwo img {
-    width: 300px;
-    height: auto;
-}
-
-#boughtFive img {
-    width: 200px;
-    height: auto;
-}
-
 @media screen and (max-width: 1250px) {
 
     h1 {
         font-size: 32px;
     }
 
-    #mostBought-gridOne,
-    #mostBought-gridTwo {
-        grid-template-columns: repeat(1, 1fr);
+    .mostSold-grid {
+        grid-template-columns: repeat(2, 1fr);
+        column-gap: 10px;
     }
 
-    #mostBought-gridOne article,
-    #mostBought-gridTwo article {
+    .mostSold-grid article {
         width: 75%;
         justify-self: center;
     }
 
-    #mostBought-gridOne article h2,
-    #mostBought-gridTwo article h2 {
+    .mostSold-grid article h2 {
         margin-top: 0;
     }
 
-    #mostBought-gridOne img,
-    #mostBought-gridTwo img {
+    .mostSold-grid img {
         max-width: 100%;
         width: 200px;
-    }
-
-    #boughtFive img {
-        max-width: 100%;
-        width: 120px;
     }
 
     #news-trends {
@@ -131,6 +97,20 @@ h1 {
 
 @media screen and (max-width: 1050px) {
 
+    .mostSold-grid {
+        grid-template-columns: repeat(1, 1fr);
+        margin-top: 2em;
+    }
+
+    .mostSold-grid img {
+        display: flex;
+        width: 350px;
+        height: auto;
+        max-height: 350px;
+        justify-content: center;
+        align-items: center;
+    }
+
 
     #news-trends {
         width: 75%;
@@ -138,13 +118,9 @@ h1 {
         margin-bottom: 3em;
     }
 
-    #news-trends p,
-    #news-trends ul {
-        font-size: 14px;
-    }
-
     #news-trends p {
         width: 70%;
+        font-size: 14px;
     }
 }
 
@@ -177,8 +153,7 @@ h1 {
         font-size: 18px;
     }
 
-    #mostBought-gridOne article,
-    #mostBought-gridTwo article {
+    .mostSold-grid article {
         width: 85%;
     }
 
@@ -197,12 +172,20 @@ h1 {
         font-size: 18px;
     }
 
+    .mostSold-grid img {
+        display: flex;
+        width: 300px;
+        height: auto;
+        max-height: 300px;
+        justify-content: center;
+        align-items: center;
+    }
+
     main h3 {
         font-size: 16px;
     }
 
-    #news-trends p,
-    #news-trends ul {
+    #news-trends p {
         font-size: 12px;
     }
 }
