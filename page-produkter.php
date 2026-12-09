@@ -4,6 +4,30 @@
 
     <h1 class="roboto">Vårt sortiment</h1>
 
+    <nav class="category-nav roboto" aria-label="Produktkategorier">
+        <ul>
+            <?php
+            $categories = get_terms([
+                "taxonomy" => "product_category",
+                "hide_empty" => true,
+                "exclude" => [get_term_by("slug", "bastsaljare", "product_category")->term_id]
+            ]);
+
+            if (!is_wp_error($categories)) {
+                foreach ($categories as $category) {
+            ?>
+                    <li>
+                        <a href="#<?php echo esc_attr($category->slug); ?>">
+                            <?php echo esc_html($category->name); ?>
+                        </a>
+                    </li>
+            <?php
+                }
+            }
+            ?>
+        </ul>
+    </nav>
+
     <?php
 
     // Hämta alla produktkategorier
@@ -20,7 +44,7 @@
     ?>
 
             <section>
-                <h2 class="roboto"><?php echo esc_html($category->name); ?></h2>
+                <h2 class="section-head roboto"><?php echo esc_html($category->name); ?></h2>
 
                 <?php
                 // Hämta produkter som tillhör kategorin

@@ -26,7 +26,7 @@
     ?>
 
     <section id="mostBought-section">
-        <h2 class="roboto">Produkterna som säljer bäst just nu</h2>
+        <h2 class="section-head roboto">Produkterna som säljer bäst just nu</h2>
 
         <?php
         if ($products->have_posts()) {
