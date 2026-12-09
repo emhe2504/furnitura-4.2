@@ -1,7 +1,5 @@
 .roboto {
-  font-family: "Roboto", sans-serif;
-  font-optical-sizing: auto;
-  font-style: normal;
+    font-family: 'Roboto', sans-serif;
 }
 
 .sirivennela {
@@ -24,4 +22,8 @@ body {
 
 main {
   flex: 1;
+}
+
+.container article.roboto {
+    font-family: 'Roboto', sans-serif;
 }

@@ -1,6 +1,7 @@
+
 <?php
 
-//Aktivera menyer
+// Aktivera menyer
 add_action("init", "register_my_menus");
 
 function register_my_menus()
@@ -42,6 +43,11 @@ function furnitura_enqueue_styles()
 
     if (is_single()) {
         wp_enqueue_style("single-style", $theme_uri . "/css/single.css");
+    }
+
+    // Ladda CSS endast för standardmallen page.php
+    if (is_page() && !is_front_page() && basename(get_page_template()) === "page.php") {
+        wp_enqueue_style("page-style", $theme_uri . "/css/page.css");
     }
 }
 
