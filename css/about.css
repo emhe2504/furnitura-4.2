@@ -19,66 +19,17 @@ h1 {
     padding: 2%;
 }
 
+.about-content p {
+    width: 70ch;
+}
+
 .about-content h2 {
     color: #594538;
     text-align: center;
-    margin-bottom: 3%;
+    margin: 5% 0 3% 0;
 }
 
-form {
-    margin-top: 4%;
-}
-
-#contact-section {
-    width: 70%;
-    margin: 60px auto;
-    padding: 40px;
-    border: 4px solid #c2a490;
-    border-radius: 10px;
-    box-sizing: border-box;
-}
-
-#contact-section h2 {
-    color: #594538;
-    text-align: center;
-    margin-bottom: 15px;
-}
-
-#contact-p {
-    margin-top: 3%;
-}
-
-#contact-section form {
-    display: flex;
-    flex-direction: column;
-    max-width: 600px;
-    margin: 30px 0 0;
-}
-
-#contact-section label {
-    color: #594538;
-    margin: 15px 0 7px;
-    font-weight: 500;
-}
-
-#contact-section input,
-#contact-section select,
-#contact-section textarea {
-    padding: 12px;
-    border: 1px solid #BDA58F;
-    border-radius: 5px;
-    background-color: #FFFFFF;
-    font-family: 'Roboto', sans-serif;
-    font-size: 14px;
-    box-sizing: border-box;
-}
-
-#contact-section textarea {
-    min-height: 150px;
-    resize: vertical;
-}
-
-#contact-section button {
+.about-content #wpforms-form-266 .wpforms-submit {
     margin-top: 25px;
     padding: 14px;
     border: none;
@@ -90,11 +41,7 @@ form {
     cursor: pointer;
 }
 
-#contact-section button:hover {
-    background-color: #7F8565;
-}
-
-@media screen and (max-width: 1250px) {
+@media screen and (max-width: 1350px) {
 
     .about-content {
         width: 75%;
@@ -102,6 +49,10 @@ form {
 }
 
 @media screen and (max-width: 1063px) {
+
+    .about-content p {
+        width: 75%;
+    }
 
     .about-content img {
         max-height: 300px;
@@ -112,6 +63,10 @@ form {
 
 @media screen and (max-width: 900px) {
 
+    .about-content p {
+        width: 85%;
+    }
+
     .about-content {
         width: 80%;
         font-size: 14px;
@@ -120,10 +75,33 @@ form {
 
 @media screen and (max-width: 600px) {
 
+    .about-content p {
+        width: 95%;
+    }
+
     .about-content {
         width: 85%;
         font-size: 12px;
     }
-}
 
-@media screen and (max-width: 450px) {}
+    .about-content h2 {
+        margin: 7% 0 5% 0;
+    }
+
+    /* Etiketter ovanför fälten */
+    .about-content #wpforms-form-266 .wpforms-field-label {
+        font-size: 14px;
+    }
+
+    /* Text som skrivs in i fälten */
+    .about-content #wpforms-form-266 input,
+    .about-content #wpforms-form-266 select,
+    .about-content #wpforms-form-266 textarea {
+        font-size: 14px;
+    }
+
+    /* Skicka-knappen */
+    .about-content #wpforms-form-266 .wpforms-submit {
+        font-size: 14px;
+    }
+}
