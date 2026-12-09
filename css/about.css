@@ -10,11 +10,7 @@ h1 {
     color: rgb(59, 43, 33);
 }
 
-#about-p {
-    text-align: center;
-}
-
-article {
+.about-content {
     width: 65%;
     margin: 5% auto;
     border: 4px solid #c2a490;
@@ -23,35 +19,10 @@ article {
     padding: 2%;
 }
 
-article h2 {
+.about-content h2 {
     color: #594538;
     text-align: center;
     margin-bottom: 3%;
-}
-
-article p,
-#contact-section p {
-    width: 65ch;
-}
-
-#aboutPic-div {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 30px;
-    margin: 4em auto;
-}
-
-#aboutPic-div picture {
-    width: 40%;
-}
-
-#aboutPic-div img {
-    width: 100%;
-    height: 400px;
-    object-fit: cover;
-    border-radius: 10px;
-    display: block;
 }
 
 form {
@@ -125,117 +96,34 @@ form {
 
 @media screen and (max-width: 1250px) {
 
-    article {
+    .about-content {
         width: 75%;
     }
+}
 
-    #contact-section {
-        width: 80%;
-    }
+@media screen and (max-width: 1063px) {
 
-    #contact-section h2 {
-        margin-bottom: 2em;
+    .about-content img {
+        max-height: 300px;
+        width: auto;
+        object-fit: cover;
     }
 }
 
 @media screen and (max-width: 900px) {
 
-    article {
-        width: 80%;
-    }
-
-    #aboutPic-div img {
-        width: auto;
-        height: 300px;
-    }
-
-    article p,
-    article ul,
-    #contact-section p {
+    .about-content {
         width: 80%;
         font-size: 14px;
-    }
-
-    #contact-section ul,
-    #about-p {
-        font-size: 14px;
-    }
-
-    form {
-        font-size: 14px;
-    }
-
-    #contact-section button {
-        font-size: 14px;
-    }
-}
-
-@media screen and (max-width: 800px) {
-
-    h1 {
-        font-size: 30px;
     }
 }
 
 @media screen and (max-width: 600px) {
 
-    h1 {
-        font-size: 28px;
-    }
-
-    main h2 {
-        font-size: 22px;
-    }
-
-    main h3 {
-        font-size: 18px;
-    }
-
-    #aboutPic-div {
-        display: flex;
-        flex-direction: column;
-        margin: 5% auto;
-    }
-
-    #aboutPic-div img {
-        justify-self: center;
-        height: 250px;
-    }
-
-    #contact-section {
+    .about-content {
         width: 85%;
-        padding: 20px;
-    }
-
-    article p,
-    article ul,
-    #contact-section p {
-        width: 90%;
         font-size: 12px;
-    }
-
-    #contact-section ul {
-        font-size: 12px;
-    }
-
-    form {
-        font-size: 12px;
-    }
-
-    #contact-section input,
-    #contact-section select,
-    #contact-section textarea {
-        font-size: 12px;
-    }
-
-    #contact-section button {
-        font-size: 14px;
     }
 }
 
-@media screen and (max-width: 450px) {
-
-    #about-p {
-        font-size: 13px;
-    }
-}
+@media screen and (max-width: 450px) {}

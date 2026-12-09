@@ -34,6 +34,7 @@ function furnitura_enqueue_styles()
     wp_enqueue_style("footer-style", $theme_uri . "/css/footer.css");
     wp_enqueue_style("products-style", $theme_uri . "/css/products.css");
     wp_enqueue_style("news-style", $theme_uri . "/css/news.css");
+    wp_enqueue_style("about-style", $theme_uri . "/css/about.css");
 
     if (is_front_page()) {
         wp_enqueue_style("home-style", $theme_uri . "/css/home.css");
