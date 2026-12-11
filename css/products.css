@@ -1,3 +1,11 @@
+.page-intro {
+    top: 0;
+    margin: 0;
+    padding: 2em 0 2em 0;
+    background-color: #c2a490;
+    text-align: center;
+}
+
 h1,
 .section-head {
     text-align: center;
@@ -14,7 +22,7 @@ h1,
     z-index: 100000;
     background-color: white;
     margin: 0;
-    padding: 15px 0;
+    padding: 20px 0;
 }
 
 /* Inloggad – större skärmar */
@@ -143,6 +151,10 @@ body:not(.admin-bar) .category-nav {
 
 @media screen and (max-width: 800px) {
 
+    .page-intro p {
+        font-size: 14px;
+    }
+
     h1 {
         font-size: 30px;
     }
@@ -158,6 +170,10 @@ body:not(.admin-bar) .category-nav {
 }
 
 @media screen and (max-width: 600px) {
+
+    .page-intro p {
+        font-size: 12px;
+    }
 
     h1 {
         font-size: 28px;

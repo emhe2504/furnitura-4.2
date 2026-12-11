@@ -4,7 +4,13 @@
 
     <div id="news-starttext" class="roboto">
         <h1>Nyheter</h1>
-        <p>Vilka är de aktuella inredningstrenderna?</p>
+
+        <?php
+        while (have_posts()) {
+            the_post();
+            the_content();
+        }
+        ?>
     </div>
 
     <?php

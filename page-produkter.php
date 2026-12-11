@@ -2,7 +2,17 @@
 
 <main class="container">
 
-    <h1 class="roboto">Vårt sortiment</h1>
+    <div class="page-intro roboto">
+
+        <h1 class="roboto">Vårt sortiment</h1>
+        
+        <?php
+        while (have_posts()) {
+            the_post();
+            the_content();
+        }
+        ?>
+    </div>
 
     <?php
     // Hämta alla produktkategorier
