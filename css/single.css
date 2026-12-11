@@ -1,6 +1,6 @@
 /* Gemensam styling för nyheter och produkter */
 .single-entry {
-    width: 80%;
+    width: 70%;
     margin: 3em auto;
     padding: 2%;
     border: 1px solid #F3E4C9;
@@ -23,8 +23,11 @@
 /* Nyhetsbilder */
 .single-news img {
     display: block;
-    width: 40%;
+    width: auto;
+    max-width: 60%;
+    max-height: 350px;
     height: auto;
+    object-fit: contain;
     margin: 3em auto;
     border-radius: 10px;
 }
