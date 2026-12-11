@@ -8,7 +8,7 @@
             the_post();
     ?>
 
-            <article class="single-news roboto">
+            <article class="single-entry <?php echo is_singular('product') ? 'single-product' : 'single-news'; ?> roboto">
 
                 <h1><?php the_title(); ?></h1>
 

@@ -36,6 +36,37 @@
     font-weight: 800;
 }
 
+/* Sökfunktion i headern */
+.header-search {
+    margin-left: auto;
+    min-width: 180px;
+}
+
+.header-search form {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.header-search input[type="search"] {
+    width: 100%;
+    min-width: 0;
+    padding: 8px 10px;
+    border: 1px solid #A98B76;
+    border-radius: 5px;
+    background-color: #fff;
+    font-family: 'Roboto', sans-serif;
+}
+
+.header-search button {
+    padding: 8px 12px;
+    border: 1px solid #A98B76;
+    border-radius: 5px;
+    background-color: #594538;
+    color: #fff;
+    cursor: pointer;
+}
+
 @media screen and (max-width: 1050px) {
 
     .logo img {
@@ -44,50 +75,100 @@
 
 }
 
-@media screen and (max-width: 650px) {
+@media screen and (max-width: 850px) {
 
     .site-header {
-        gap: 30px;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px 25px;
     }
 
-    .main-nav ul {
-        gap: 20px;
+    .header-search {
+        flex-basis: 100%;
+        margin-left: 0;
+        max-width: 350px;
     }
 
-    .logo img {
-        width: 75px;
-    }
+}
+
+/* Justeringar för mindre skärmar */
+@media screen and (max-width: 650px) {
 
     .main-nav a {
-        font-size: 14px;
+        font-size: 15px;
+    }
+
+    .header-search {
+        max-width: 280px;
+    }
+
+    .header-search input[type="search"] {
+        padding: 6px 8px;
+        font-size: 13px;
+    }
+
+    .header-search button {
+        padding: 6px 9px;
+        font-size: 13px;
     }
 
 }
 
 @media screen and (max-width: 500px) {
 
+    .main-nav a {
+        font-size: 14px;
+    }
+
+    .header-search {
+        max-width: 240px;
+    }
+
+    .header-search input[type="search"] {
+        padding: 5px 7px;
+        font-size: 12px;
+    }
+
+    .header-search button {
+        padding: 5px 8px;
+        font-size: 12px;
+    }
+
+}
+
+@media screen and (max-width: 460px) {
+
     .site-header {
-        gap: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        padding-left: 2%;
+        padding-right: 2%;
+    }
+
+    .logo {
+        flex-shrink: 0;
+    }
+
+    .logo img {
+        width: 45px;
+    }
+
+    .main-nav {
+        flex-shrink: 0;
     }
 
     .main-nav ul {
         gap: 12px;
     }
 
-    .logo img {
-        width: 60px;
-    }
-
     .main-nav a {
-        font-size: 12px;
+        font-size: 13px;
     }
 
-}
-
-@media screen and (max-width: 400px) {
-
-    .logo img {
-        width: 45px;
+    .header-search {
+        flex-basis: 100%;
+        margin-left: 0;
     }
 
 }

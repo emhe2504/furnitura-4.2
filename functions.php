@@ -36,6 +36,7 @@ function furnitura_enqueue_styles()
     wp_enqueue_style("products-style", $theme_uri . "/css/products.css");
     wp_enqueue_style("news-style", $theme_uri . "/css/news.css");
     wp_enqueue_style("about-style", $theme_uri . "/css/about.css");
+    wp_enqueue_style("search-style", $theme_uri . "/css/search.css");
 
     if (is_front_page()) {
         wp_enqueue_style("home-style", $theme_uri . "/css/home.css");
@@ -90,3 +91,59 @@ function furnitura_register_product_categories()
 }
 
 add_action("init", "furnitura_register_product_categories");
+
+
+// Registrera widgetområde för sökfunktion i headern
+function furnitura_widgets_init()
+{
+    register_sidebar([
+        "name" => "Header - Sökfunktion",
+        "id" => "header-search",
+        "description" => "Widgetområde för sökfunktionen i headern.",
+        "before_widget" => '<div class="header-search-widget">',
+        "after_widget" => '</div>'
+    ]);
+}
+
+add_action("widgets_init", "furnitura_widgets_init");
+
+
+// Utöka sökfunktionen så att den även söker bland produktkategorier
+function furnitura_search_product_categories($search, $query)
+{
+    global $wpdb;
+
+    // Gäller endast sökningar på webbplatsens framsida
+    if (is_admin() || !$query->is_main_query() || !$query->is_search()) {
+        return $search;
+    }
+
+    $search_term = $query->get("s");
+
+    if (empty($search_term)) {
+        return $search;
+    }
+
+    // Sök efter matchande kategorinamn
+    $category_search = $wpdb->prepare(
+        "EXISTS (
+            SELECT 1
+            FROM {$wpdb->term_relationships} AS tr
+            INNER JOIN {$wpdb->term_taxonomy} AS tt
+                ON tr.term_taxonomy_id = tt.term_taxonomy_id
+            INNER JOIN {$wpdb->terms} AS t
+                ON tt.term_id = t.term_id
+            WHERE tr.object_id = {$wpdb->posts}.ID
+            AND tt.taxonomy = 'product_category'
+            AND t.name LIKE %s
+        )",
+        "%" . $wpdb->esc_like($search_term) . "%"
+    );
+
+    // Kombinera den vanliga sökningen med kategorisökningen
+    $search = preg_replace('/^\s*AND\s*/', '', $search);
+
+    return " AND ( {$search} OR {$category_search} )";
+}
+
+add_filter("posts_search", "furnitura_search_product_categories", 10, 2);

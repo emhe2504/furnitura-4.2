@@ -1,6 +1,7 @@
-.single-news {
+/* Gemensam styling för nyheter och produkter */
+.single-entry {
     width: 80%;
-    margin: 3em auto 3em auto;
+    margin: 3em auto;
     padding: 2%;
     border: 1px solid #F3E4C9;
     border-radius: 10px;
@@ -8,22 +9,40 @@
     line-height: 1.5;
 }
 
-.single-news img {
-    display: block;
-    width: 40%;
-    height: auto;
-    margin: 3em auto 3em auto;
-    border-radius: 10px;
-}
-
-.single-news .article-text {
+/* Gemensam textstyling */
+.single-entry .article-text {
     margin: 3em auto 0 0;
     width: 60%;
 }
 
+/* Smalare artikel för enskilda produkter */
+.single-product {
+    width: 60%;
+}
+
+/* Nyhetsbilder */
+.single-news img {
+    display: block;
+    width: 40%;
+    height: auto;
+    margin: 3em auto;
+    border-radius: 10px;
+}
+
+/* Produktbilder */
+.single-product img {
+    display: block;
+    width: 45%;
+    max-width: 250px;
+    height: auto;
+    margin: 3em auto;
+    border-radius: 10px;
+}
+
+
 @media screen and (max-width: 1050px) {
 
-    .single-news {
+    .single-entry {
         width: 85%;
     }
 
@@ -31,26 +50,28 @@
         width: 60%;
     }
 
-    .single-news .article-text {
+    .single-entry .article-text {
         width: 70%;
     }
 }
 
+
 @media screen and (max-width: 750px) {
 
-    .single-news .article-text {
+    .single-entry .article-text {
         width: 85%;
         font-size: 14px;
     }
 
-    .single-news h1 {
+    .single-entry h1 {
         font-size: 25px;
     }
 }
 
+
 @media screen and (max-width: 520px) {
 
-    .single-news .article-text {
+    .single-entry .article-text {
         width: 100%;
         font-size: 12px;
     }

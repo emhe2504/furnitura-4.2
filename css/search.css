@@ -1,0 +1,44 @@
+/* Sökresultatsidan */
+.search-results {
+    width: 80%;
+    margin: 3em auto;
+}
+
+/* Rubriken */
+.search-results h1 {
+    color: #594538;
+    margin-bottom: 2em;
+}
+
+/* Enskilda sökresultat */
+.search-result {
+    padding: 1.5em 0;
+    border-bottom: 1px solid #A98B76;
+}
+
+/* Länkar till produkter och inlägg */
+.search-result h2 a {
+    color: #594538;
+    text-decoration: none;
+}
+
+.search-result h2 a:hover {
+    text-decoration: underline;
+}
+
+/* Beskrivning */
+.search-result p {
+    line-height: 1.5;
+}
+
+@media screen and (max-width: 1050px) {
+
+
+    .search-result h2 a {
+        font-size: 20px;
+    }
+
+    .search-result p {
+        font-size: 14px;
+    }
+}

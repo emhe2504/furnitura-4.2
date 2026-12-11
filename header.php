@@ -26,4 +26,12 @@
             <?php wp_nav_menu(["theme_location" => "main-menu"]); ?>
         </nav>
 
+        <div class="header-search">
+            <?php
+            if (is_active_sidebar("header-search")) {
+                dynamic_sidebar("header-search");
+            }
+            ?>
+        </div>
+
     </header>

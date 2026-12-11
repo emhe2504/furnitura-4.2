@@ -11,11 +11,27 @@ h1,
 
 .category-nav {
     position: sticky;
-    top: 32px;
-    z-index: 1000;
+    z-index: 100000;
     background-color: white;
     margin: 0;
     padding: 15px 0;
+}
+
+/* Inloggad – större skärmar */
+body.admin-bar .category-nav {
+    top: 32px;
+}
+
+/* Inloggad – skärmar mellan 601 och 782 px */
+@media screen and (min-width: 601px) and (max-width: 782px) {
+    body.admin-bar .category-nav {
+        top: 46px;
+    }
+}
+
+/* Utloggad */
+body:not(.admin-bar) .category-nav {
+    top: 0;
 }
 
 .category-nav ul {
@@ -158,6 +174,7 @@ h1,
 
     .category-nav a {
         padding: 8px 12px;
+        font-size: 12px;
     }
 }
 
@@ -172,6 +189,7 @@ h1,
     }
 
     .category-nav ul {
+        justify-content: center;
         gap: 5px;
     }
 

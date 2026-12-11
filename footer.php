@@ -1,4 +1,3 @@
-
 <footer class="site-footer">
 
     <div class="footer-brand">
@@ -25,4 +24,5 @@
 <?php wp_footer(); ?>
 
 </body>
+
 </html>
