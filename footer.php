@@ -5,6 +5,7 @@
         <p class="roboto">Tidlös inredning för hela livet.</p>
     </div>
 
+    <!-- Sidfotsmeny med länkar till webbplatsens olika sidor och kontaktsektionen -->
     <nav class="footer-nav roboto" aria-label="Sidfot">
         <ul>
             <li><a href="<?php echo esc_url(home_url('/')); ?>">Startsida</a></li>
@@ -16,8 +17,11 @@
         </ul>
     </nav>
 
+    <!-- Visar aktuellt år automatiskt i sidfoten -->
     <p class="pictures roboto">Bilder: AI &amp; Pexels</p>
-    <p class="copyright roboto">© 2026 Furnitura</p>
+    <p class="copyright roboto">
+        © <?php echo esc_html(date_i18n("Y")); ?> Furnitura
+    </p>
 
 </footer>
 

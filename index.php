@@ -2,17 +2,19 @@
 
 <main class="container">
 
-    <section class="search-results roboto">
+    <!-- Visar en lista med publicerade inlägg, exempelvis på arkivsidor. -->
+    <section class="archive-results roboto">
 
-        <h1>
-            Sökresultat för: <?php echo esc_html(get_search_query()); ?>
-        </h1>
+        <h1>Inlägg</h1>
 
         <?php if (have_posts()) : ?>
 
-            <?php while (have_posts()) : the_post(); ?>
+            <?php
+            // Kontrollerar om det finns inlägg att visa och hämtar dem ett i taget.
+            while (have_posts()) : the_post(); ?>
 
-                <article class="search-result">
+                <article class="archive-result">
+
                     <h2>
                         <a href="<?php the_permalink(); ?>">
                             <?php the_title(); ?>
@@ -20,13 +22,16 @@
                     </h2>
 
                     <?php the_excerpt(); ?>
+
                 </article>
 
             <?php endwhile; ?>
 
+            <?php the_posts_pagination(); ?>
+
         <?php else : ?>
 
-            <p>Inga sökresultat hittades.</p>
+            <p>Det finns inga inlägg att visa.</p>
 
         <?php endif; ?>
 

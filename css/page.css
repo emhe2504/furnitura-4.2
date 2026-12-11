@@ -1,8 +1,11 @@
 /* Standardmall för sidor */
 .page-content {
     max-width: 1000px;
-    margin: 0 auto;
+    margin: 2em auto;
     padding: 40px 30px;
+    border: 3px solid #F3E4C9;
+    border-radius: 10px;
+    line-height: 1.5;
 }
 
 /* Rubriker */
@@ -11,10 +14,45 @@
 .page-content h3 {
     color: rgb(59, 43, 33);
     text-align: center;
+    margin-bottom: 1em;
+}
+
+.page-content h2,
+.page-content h3 {
+    margin-top: 2em;
 }
 
 /* Brödtext */
 .page-content p {
     margin: 20px 0;
     line-height: 1.6;
+}
+
+/* Bilder */
+.page-content img {
+    display: block;
+    max-width: 70%;
+    height: auto;
+    border-radius: 10px;
+    margin: 2em auto;
+}
+
+@media screen and (max-width: 800px) {
+
+    .page-content {
+        width: 80%;
+    }
+
+    .page-content p,
+    .page-content ul {
+        font-size: 14px;
+    }
+}
+
+@media screen and (max-width: 600px) {
+
+    .page-content p,
+    .page-content ul {
+        font-size: 12px;
+    }
 }

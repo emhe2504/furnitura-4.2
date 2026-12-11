@@ -1,5 +1,6 @@
+
 .roboto {
-    font-family: 'Roboto', sans-serif;
+  font-family: 'Roboto', sans-serif;
 }
 
 .sirivennela {
@@ -25,5 +26,46 @@ main {
 }
 
 .container article.roboto {
-    font-family: 'Roboto', sans-serif;
+  font-family: 'Roboto', sans-serif;
 }
+
+/* Arkivsida – index.php */
+.archive-results {
+  max-width: 1000px;
+  width: 90%;
+  margin: 40px auto;
+}
+
+.archive-result {
+  margin-bottom: 40px;
+  padding-bottom: 25px;
+  border-bottom: 1px solid #A98B76;
+  line-height: 1.5;
+}
+
+.archive-result h2 {
+  color: #594538;
+  margin-bottom: 10px;
+}
+
+.archive-result a {
+  color: #594538;
+  text-decoration: none;
+}
+
+.archive-result a:hover {
+  text-decoration: underline;
+}
+
+@media screen and (max-width: 800px) {
+  .archive-result {
+    font-size: 14px;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .archive-result {
+    font-size: 12px;
+  }
+}
+

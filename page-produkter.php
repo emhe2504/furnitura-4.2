@@ -5,8 +5,9 @@
     <div class="page-intro roboto">
 
         <h1 class="roboto">Vårt sortiment</h1>
-        
+
         <?php
+        // Hämtar och visar sidans inledande text från WordPress
         while (have_posts()) {
             the_post();
             the_content();
@@ -15,7 +16,7 @@
     </div>
 
     <?php
-    // Hämta alla produktkategorier
+    // Hämta alla produktkategorier som innehåller produkter
     $categories = get_terms([
         "taxonomy" => "product_category",
         "hide_empty" => true,
@@ -24,11 +25,13 @@
     ]);
     ?>
 
-    <!-- Navigering mellan produktkategorier -->
+    <!-- Skapar en navigering med länkar till respektive produktkategori -->
     <nav class="category-nav roboto" aria-label="Produktkategorier">
         <ul>
             <?php
             if (!is_wp_error($categories)) {
+
+                //Går igenom produktkategorierna och skapar en egen sektion för varje kategori
                 foreach ($categories as $category) {
 
                     // Hoppa över kategorin Bästsäljare
@@ -67,7 +70,7 @@
                 </h2>
 
                 <?php
-                // Hämta produkter som tillhör kategorin
+                // Hämtar alla produkter som tillhör den aktuella kategorin
                 $args = [
                     "post_type" => "product",
                     "posts_per_page" => -1,
@@ -94,9 +97,10 @@
                             $products->the_post();
                         ?>
 
+                            <!-- Produkt visar titel, bild och beskrivning -->
                             <article class="product-card roboto">
 
-                                <h3><?php the_title(); ?></h3>
+                                <h3><?php echo esc_html(get_the_title()); ?></h3>
 
                                 <div class="product-image <?php echo ($category_slug === "lampor") ? "lamp-image" : ""; ?>">
                                     <?php the_post_thumbnail("medium"); ?>
@@ -117,6 +121,7 @@
                 <?php
                 }
 
+                // Återställer WordPress ursprungliga inläggsdata efter produktloopen.
                 wp_reset_postdata();
                 ?>
 

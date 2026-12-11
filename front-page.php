@@ -4,6 +4,7 @@
 
     <div id="main-hero">
 
+        <!-- Hämtar hero-bilden från WordPress anpassade headerbild -->
         <?php
         if (get_header_image()) {
         ?>
@@ -13,6 +14,7 @@
         }
         ?>
 
+        <!-- Hämtar hero-rubrik och underrubrik från anpassade fält i WordPress -->
         <div id="hero-text">
             <h1 class="sirivennela">
                 <?php echo esc_html(get_post_meta(get_queried_object_id(), 'hero_title', true)); ?>
@@ -27,7 +29,7 @@
 
     <div id="main-text">
 
-
+        <!-- Hämtar och visar sidans innehåll från WordPress -->
         <article id="home-article" class="roboto">
             <?php
             if (have_posts()) {
@@ -39,6 +41,7 @@
             ?>
         </article>
 
+        <!-- Hämtar och visar sidans utvalda bild -->
         <?php
         if (has_post_thumbnail()) {
             echo get_the_post_thumbnail(

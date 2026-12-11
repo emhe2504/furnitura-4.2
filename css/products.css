@@ -152,6 +152,8 @@ body:not(.admin-bar) .category-nav {
 @media screen and (max-width: 800px) {
 
     .page-intro p {
+        width: 85%;
+        margin: 0 auto;
         font-size: 14px;
     }
 

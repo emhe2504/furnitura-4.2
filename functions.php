@@ -1,28 +1,25 @@
 
 <?php
 
-// Aktivera menyer
-add_action("init", "register_my_menus");
-
-function register_my_menus()
+// Grundinställningar för temat
+function furnitura_theme_setup()
 {
-    register_nav_menus(
-        array(
-            "main-menu" => __("Huvudmeny")
-        )
-    );
+    // Aktivera menyer
+    register_nav_menus([
+        "main-menu" => __("Huvudmeny", "furnitura")
+    ]);
+
+    // Aktivera stöd för dynamisk hero-bild
+    add_theme_support("custom-header", [
+        "flex-width" => true,
+        "flex-height" => true
+    ]);
+
+    // Aktivera stöd för utvald bild
+    add_theme_support("post-thumbnails");
 }
 
-
-// Aktivera dynamisk hero-bild
-add_theme_support("custom-header", [
-    "flex-width" => true,
-    "flex-height" => true
-]);
-
-
-// Aktivera stöd för utvald bild
-add_theme_support("post-thumbnails");
+add_action("after_setup_theme", "furnitura_theme_setup");
 
 
 // Ladda CSS-filer

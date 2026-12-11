@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="sv">
 
+<!-- Sidhuvudets metadata, sidtitel, favicon och typsnitt. -->
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,6 +18,7 @@
 
 <body>
 
+    <!-- Webbplatsens sidhuvud med logotyp, huvudmeny och sökfunktion. -->
     <header class="site-header">
 
         <a href="<?php echo esc_url(home_url('/')); ?>" class="logo">
@@ -26,6 +29,7 @@
             <?php wp_nav_menu(["theme_location" => "main-menu"]); ?>
         </nav>
 
+        <!-- Visar sökfunktionen om widgetområdet har aktiva widgets. -->
         <div class="header-search">
             <?php
             if (is_active_sidebar("header-search")) {

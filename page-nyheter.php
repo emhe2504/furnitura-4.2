@@ -14,8 +14,7 @@
     </div>
 
     <?php
-
-    // Hämta alla produkter i kategori Bästsäljare
+    // Hämtar alla produkter som tillhör kategorin Bästsäljare
     $args = [
         "post_type" => "product",
         "posts_per_page" => -1,
@@ -31,44 +30,44 @@
     $products = new WP_Query($args);
     ?>
 
+    <!-- Visar bästsäljande produkter med produktnamn och utvald bild -->
     <section id="mostBought-section">
         <h2 class="section-head roboto">Produkterna som säljer bäst just nu</h2>
 
-        <?php
-        if ($products->have_posts()) {
-        ?>
+        <?php if ($products->have_posts()) : ?>
+
             <div class="mostSold-grid">
 
-                <?php
-                while ($products->have_posts()) {
-                    $products->the_post();
-                ?>
+                <?php while ($products->have_posts()) : $products->the_post(); ?>
 
                     <article class="mostSold-card roboto">
-                        <h3><?php the_title(); ?></h3>
+                        <h3><?php echo esc_html(get_the_title()); ?></h3>
 
                         <div class="product-image">
                             <?php the_post_thumbnail("medium"); ?>
                         </div>
                     </article>
 
-                <?php } ?>
+                <?php endwhile; ?>
 
             </div>
-        <?php } ?>
+
+        <?php else : ?>
+
+            <p class="roboto">Det finns inga bästsäljande produkter att visa just nu.</p>
+
+        <?php endif; ?>
 
         <?php wp_reset_postdata(); ?>
 
     </section>
-
 
     <h2 class="currentNews-head roboto">Aktuella inredningstrender</h2>
 
     <section id="news-trends">
 
         <?php
-
-        // Hämta de senaste publicerade nyhetsinläggen
+        // Hämtar de tre senaste publicerade nyhetsinläggen
         $args = [
             "post_type" => "post",
             "posts_per_page" => 3,
@@ -82,27 +81,30 @@
         ?>
 
         <?php
-        if ($news->have_posts()) {
-            while ($news->have_posts()) {
-                $news->the_post();
-        ?>
+        //Kontrollerar om det finns nyhetsinlägg att visa
+        if ($news->have_posts()) : ?>
+
+            <?php while ($news->have_posts()) : $news->the_post(); ?>
 
                 <article class="news-article roboto">
 
-                    <h3><?php the_title(); ?></h3>
+                    <h3><?php echo esc_html(get_the_title()); ?></h3>
 
                     <?php the_post_thumbnail("medium"); ?>
 
                     <?php the_excerpt(); ?>
 
-                    <a href="<?php the_permalink(); ?>">Läs mer</a>
+                    <a href="<?php echo esc_url(get_permalink()); ?>">Läs mer</a>
 
                 </article>
 
-        <?php
-            }
-        }
-        ?>
+            <?php endwhile; ?>
+
+        <?php else : ?>
+
+            <p class="roboto">Det finns inga nyheter att visa just nu.</p>
+
+        <?php endif; ?>
 
         <?php wp_reset_postdata(); ?>
 
